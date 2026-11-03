@@ -25,3 +25,47 @@ proguard/
 
 # Log Files
 *.log
+
+# Agent and IDE directories
+/.claude/
+/.agents/
+/.agent/
+/.cursor/
+/.codex/
+/.gemini/
+/.windsurf/
+/.aider/
+/.continue/
+/.cline/
+/.roo/
+/.opencode/
+/.copilot/
+/.kiro/
+/.amazonq/
+/.junie/
+/.zed/
+/.trae/
+/.qodo/
+/.augment/
+/.goose/
+/.crush/
+/.factory/
+/.sourcegraph/
+/.claude-flow/
+/.swarm/
+/.serena/
+/.superpowers/
+/.specify/
+/.taskmaster/
+/.codeium/
+/.tabnine/
+/.devin/
+/.openhands/
+/.ai/
+/.llm/
+/.mcp/
+/.idea/
+/.out/
+/.cursorrules
+/.clinerules
+/.windsurfrules
