@@ -52,7 +52,7 @@ public class ColorPreference extends Preference {
 	/*
 	@see android.preference.Preference#Preference(android.content.Context, android.util.AttributeSet, int)
 	*/
-	public ColorPreference(Context context, AttributeSet attrs, int defStyle) {
+	protected ColorPreference(Context context, AttributeSet attrs, int defStyle) {
 		super(context, attrs, defStyle);
 		initAttrs(attrs, defStyle);
 	}
@@ -151,13 +151,8 @@ public class ColorPreference extends Preference {
 		public ColorDialogFragment() {
 		}
 
-		public static ColorDialogFragment newInstance() {
+		public static ColorDialogFragment newInstance(int selectedColor) {
 			return new ColorDialogFragment();
-		}
-
-		public void setPreference(ColorPreference preference) {
-			mPreference = preference;
-			tryBindLists();
 		}
 
 		@Override

@@ -235,23 +235,12 @@ public class TrafficService extends Service {
      * Helper method that shows the notification by sending the handler a message and building the
      * notification. This is invoked when the preference is toggled.
      */
-    public void showNotification() {
+    public void displayNotification() {
 
         Log.d("HardwareService", "Showing the notification");
         mgrNotifications.notify(ID, notBuilder.build());
         hndNotifier.removeMessages(1);
         hndNotifier.sendEmptyMessage(1);
-    }
-
-    /**
-     * Helper method that hides the notification by clearing the handler messages and cancelling the
-     * notification. This is invoked when the preference is toggled.
-     */
-    public void hideNotification() {
-
-        Log.d("HardwareService", "Hiding the notification");
-        mgrNotifications.cancel(ID);
-        hndNotifier.removeMessages(1);
     }
 
     /**
@@ -261,7 +250,7 @@ public class TrafficService extends Service {
      * @param visibility A boolean value indicating whether the notification should be visible on the
      *                   lockscreen
      */
-    public void visibilityPublic(Boolean visibility) {
+    public void visibilityPublic(boolean visibility, int priority) {
         if (visibility) {
             notBuilder.setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
         } else {
@@ -275,7 +264,7 @@ public class TrafficService extends Service {
      *
      * @param color The internal int representation of the RGB color to set as the background colour
      */
-    public void setColor(Integer color) {
+    public boolean setColor(Integer color) {
         notBuilder.setColor(color);
     }
 
@@ -384,7 +373,7 @@ public class TrafficService extends Service {
      */
     public class LocalBinder extends Binder {
 
-        public TrafficService getServerInstance() {
+        public TrafficService getService() {
             return TrafficService.this;
         }
     }
